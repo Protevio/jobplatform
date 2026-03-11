@@ -1,0 +1,98 @@
+export const TIERS = [
+  {
+    slug: "starter",
+    name: "Starter",
+    description: "Try the full flow with one free application",
+    priceMonthly: 0,
+    priceYearly: 0,
+    applicationsPerMonth: 1,
+    resumeTailorsPerMonth: 1,
+    maxResumes: 1,
+    jobAlertsEnabled: false,
+    priorityMatching: false,
+    coverLetterGeneration: false,
+    analyticsEnabled: false,
+    apiAccess: false,
+    highlighted: false,
+    sortOrder: 0,
+  },
+  {
+    slug: "launchpad",
+    name: "Launchpad",
+    description: "For casual job seekers testing the waters",
+    priceMonthly: 900,
+    priceYearly: 8600,
+    applicationsPerMonth: 10,
+    resumeTailorsPerMonth: 10,
+    maxResumes: 3,
+    jobAlertsEnabled: true,
+    priorityMatching: false,
+    coverLetterGeneration: false,
+    analyticsEnabled: true,
+    apiAccess: false,
+    highlighted: false,
+    sortOrder: 1,
+  },
+  {
+    slug: "accelerator",
+    name: "Accelerator",
+    description: "For active job seekers ready to move fast",
+    priceMonthly: 2400,
+    priceYearly: 23000,
+    applicationsPerMonth: 30,
+    resumeTailorsPerMonth: 30,
+    maxResumes: 5,
+    jobAlertsEnabled: true,
+    priorityMatching: false,
+    coverLetterGeneration: true,
+    analyticsEnabled: true,
+    apiAccess: false,
+    highlighted: true,
+    sortOrder: 2,
+  },
+  {
+    slug: "catalyst",
+    name: "Catalyst",
+    description: "For serious job seekers in active search mode",
+    priceMonthly: 4900,
+    priceYearly: 47000,
+    applicationsPerMonth: 100,
+    resumeTailorsPerMonth: 100,
+    maxResumes: 10,
+    jobAlertsEnabled: true,
+    priorityMatching: true,
+    coverLetterGeneration: true,
+    analyticsEnabled: true,
+    apiAccess: false,
+    highlighted: false,
+    sortOrder: 3,
+  },
+  {
+    slug: "vanguard",
+    name: "Vanguard",
+    description: "Unlimited power for career professionals",
+    priceMonthly: 9900,
+    priceYearly: 95000,
+    applicationsPerMonth: -1,
+    resumeTailorsPerMonth: -1,
+    maxResumes: -1,
+    jobAlertsEnabled: true,
+    priorityMatching: true,
+    coverLetterGeneration: true,
+    analyticsEnabled: true,
+    apiAccess: true,
+    highlighted: false,
+    sortOrder: 4,
+  },
+] as const;
+
+export type TierSlug = (typeof TIERS)[number]["slug"];
+
+export function formatPrice(cents: number): string {
+  if (cents === 0) return "Free";
+  return `$${(cents / 100).toFixed(cents % 100 === 0 ? 0 : 2)}`;
+}
+
+export function getLimitDisplay(limit: number): string {
+  return limit === -1 ? "Unlimited" : limit.toString();
+}
